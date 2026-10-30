@@ -19,10 +19,12 @@
 - [ ] ADR
 - [ ] guide tests
 - [ ] limitations et sécurité.
+- [ ] Frontend SvelteKit responsive du MVP et phase mobile Flutter ultérieure.
 
     ## Critères d’acceptation
 
     - [ ] Un développeur peut lancer le projet à partir du README
+- [ ] Le README distingue le web responsive SvelteKit du client Flutter hors MVP.
 - [ ] diagrammes à jour
 - [ ] aucune fonctionnalité non implémentée annoncée comme terminée.
 

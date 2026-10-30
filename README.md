@@ -30,7 +30,7 @@ Ce parcours décrit la cible fonctionnelle. Il ne signifie pas que ces fonctionn
 
 ## Périmètre
 
-Le MVP vise la déclaration et le suivi d’un dossier, la gestion des documents, l’extraction et la synthèse assistées par IA, la revue humaine, les demandes de complément et l’historique des actions. Il est d’abord pensé comme une application web responsive, avec une API qui pourra ensuite servir un client mobile.
+Le MVP vise la déclaration et le suivi d’un dossier, la gestion des documents, l’extraction et la synthèse assistées par IA, la revue humaine, les demandes de complément et l’historique des actions. Il comprend une application web responsive en **SvelteKit** qui consomme l’API FastAPI. Cette interface web doit être utilisable sur téléphone et ordinateur. Un client mobile natif **Flutter** est prévu dans une phase ultérieure ; il ne fait pas partie du MVP.
 
 Le calcul d’indemnisation, l’acceptation ou le rejet automatique, les paiements, la détection décisionnelle de fraude, l’intégration à un véritable système d’assurance et l’application mobile native publiée sont hors du périmètre initial. Les exemples et jeux de démonstration doivent utiliser des données synthétiques.
 
@@ -48,9 +48,11 @@ Les dépendances vont vers le cœur métier : le domaine ne dépend ni de FastAP
 | Besoin | Technologie retenue |
 |---|---|
 | API et validation | Python 3.12, FastAPI, Pydantic v2 |
+| Frontend web responsive | SvelteKit, consommant l’API FastAPI |
 | Persistance et migrations | PostgreSQL, SQLAlchemy async, Alembic |
 | Tâches asynchrones | Redis, Celery |
 | Documents et sécurité | Stockage S3 compatible (MinIO en cible), ClamAV |
+| Client mobile natif | Flutter, phase ultérieure au MVP |
 | Qualité | pytest, Ruff, mypy |
 | Environnement local | Docker, Docker Compose |
 
