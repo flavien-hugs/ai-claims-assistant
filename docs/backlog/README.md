@@ -1,6 +1,6 @@
 # Backlog GitHub — AI Claims Assistant
 
-Le backlog est organisé en **10 Epics et 36 Issues**. Chaque issue dispose d’un fichier détaillé avec sous-tâches, critères d’acceptation, labels et dépendances.
+Le backlog est organisé en **11 Epics et 42 Issues**. Il inclut désormais les tâches frontend nécessaires à l’application web responsive SvelteKit, prévue dans le cahier des charges. Chaque issue dispose d’un fichier détaillé avec sous-tâches, critères d’acceptation, labels et dépendances.
 
 ## Mode d’utilisation GitHub
 
@@ -27,6 +27,7 @@ Le backlog est organisé en **10 Epics et 36 Issues**. Chaque issue dispose d’
 | E07 | Audit, sécurité et confidentialité | P0 | 2 |
 | E08 | Qualité, CI/CD et observabilité | P1 | 3 |
 | E09 | Démonstration et portfolio | P2 | 3 |
+| E10 | Frontend web responsive SvelteKit | P0 | 6 |
 
 ## Issues
 
@@ -67,7 +68,13 @@ Le backlog est organisé en **10 Epics et 36 Issues**. Chaque issue dispose d’
 | #033 | E08 | Ajouter observabilité et readiness réelle | P1 | type:feature,area:observability | #002,#018,#029 |
 | #034 | E09 | Préparer les données de démonstration et comptes de démo | P2 | type:docs,area:portfolio | #011,#026 |
 | #035 | E09 | Rédiger README, diagrammes et guide de contribution | P2 | type:docs,area:portfolio | #003,#005 |
-| #036 | E09 | Enregistrer une démonstration et publier le rapport d’évaluation | P2 | type:docs,area:portfolio | #024,#034,#035 |
+| `#036` | E09 | Enregistrer une démonstration et publier le rapport d’évaluation | P2 | type:docs,area:portfolio | #024,#034,#035,`#042` |
+| `#037` | E10 | Initialiser le frontend SvelteKit responsive et son contrat API | P0 | type:feature,area:frontend | #001,#005 |
+| `#038` | E10 | Créer l’espace assuré et le parcours de déclaration | P0 | type:feature,area:frontend | #007,#008,#009,#012,#013,#014 |
+| `#039` | E10 | Gérer les justificatifs et les demandes de complément côté assuré | P0 | type:feature,area:frontend | #015,#016,#017,#020,#027 |
+| `#040` | E10 | Créer l’espace gestionnaire de revue et de décision | P1 | type:feature,area:frontend | #009,#020,#023,#026,#027,#028 |
+| `#041` | E10 | Fournir l’administration minimale dans le frontend | P1 | type:feature,area:frontend | #002,#006,#009,#029,#033 |
+| `#042` | E10 | Valider la responsivité, l’accessibilité et les parcours web de bout en bout | P1 | type:test,area:frontend | #031,#032,`#037`,`#038`,`#039`,`#040`,`#041` |
 
 ## Ordre de réalisation conseillé
 
@@ -76,11 +83,14 @@ Le backlog est organisé en **10 Epics et 36 Issues**. Chaque issue dispose d’
 - Sprint 2 : #015 à #020 — documents et asynchronisme.
 - Sprint 3 : #021 à #025 — LLM et évaluation.
 - Sprint 4 : #026 à #030 — revue humaine, audit et confidentialité.
-- Sprint 5 : #031 à #036 — qualité, CI/CD et portfolio.
+- Sprint 5 : #031 à #033 — tests backend, CI/CD et observabilité.
+- Sprint 6 : #037 à #039 — socle SvelteKit et parcours assuré, en s’appuyant sur les contrats backend disponibles.
+- Sprint 7 : #040 et #041 — revue gestionnaire et administration minimale.
+- Sprint 8 : #042 puis #034 à #036 — validation responsive/E2E et démonstration de l’application complète.
 
 ## Correspondance avec GitHub
 
-Les identifiants locaux des issues correspondent aux issues GitHub `#1` à `#36` dans ce dépôt. Les Epics sont des issues GitHub séparées :
+Les identifiants locaux `#001` à `#036` correspondent aux issues GitHub `#1` à `#36`. Les nouvelles issues frontend locales `#037` à `#042` correspondent aux issues GitHub `#51` à `#56`. Les numéros GitHub `#47` à `#49` sont des Pull Requests ; l’Epic E10 est l’issue `#50`. Les Epics sont des issues séparées :
 
 | Epic | Issue GitHub |
 |---|---:|
@@ -94,3 +104,6 @@ Les identifiants locaux des issues correspondent aux issues GitHub `#1` à `#36`
 | E07 | [#44](https://github.com/flavien-hugs/ai-claims-assistant/issues/44) |
 | E08 | [#46](https://github.com/flavien-hugs/ai-claims-assistant/issues/46) |
 | E09 | [#45](https://github.com/flavien-hugs/ai-claims-assistant/issues/45) |
+| E10 | [#50](https://github.com/flavien-hugs/ai-claims-assistant/issues/50) |
+
+Les issues frontend sont [#51](https://github.com/flavien-hugs/ai-claims-assistant/issues/51) à [#56](https://github.com/flavien-hugs/ai-claims-assistant/issues/56), dans le même ordre que les identifiants locaux #037 à #042.

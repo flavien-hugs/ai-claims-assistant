@@ -4,7 +4,7 @@
     **Epic :** E09  
     **Priorité :** P2  
     **Labels :** type:docs,area:portfolio  
-    **Dépendances :** #024,#034,#035
+    **Dépendances :** #024,#034,#035,`#042`
 
     ## Contexte
 
@@ -24,6 +24,7 @@
 - [ ] chiffres issus du script
 - [ ] limites explicites
 - [ ] version du code identifiée.
+- [ ] Parcours de démonstration exécuté dans le frontend SvelteKit responsive.
 
     ## Notes d’implémentation
 
