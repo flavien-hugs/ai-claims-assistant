@@ -19,12 +19,12 @@
 - [ ] ADR
 - [ ] guide tests
 - [ ] limitations et sécurité.
-- [ ] Frontend SvelteKit responsive du MVP et phase mobile Flutter ultérieure.
+- [ ] Frontend SvelteKit responsive mobile-first pour l’assuré (photos et notes vocales transcrites comme suggestions) et desktop-first pour le gestionnaire ; phase mobile Flutter ultérieure.
 
     ## Critères d’acceptation
 
     - [ ] Un développeur peut lancer le projet à partir du README
-- [ ] Le README distingue le web responsive SvelteKit du client Flutter hors MVP.
+- [ ] Le README distingue l’expérience web mobile-first SvelteKit du client Flutter hors MVP et explique le statut non décisionnel des transcriptions audio.
 - [ ] diagrammes à jour
 - [ ] aucune fonctionnalité non implémentée annoncée comme terminée.
 

@@ -4,7 +4,7 @@
 > **Type :** MVP démontrable pour portfolio  
 > **Stack principale :** Python 3.12, FastAPI, PostgreSQL, SQLAlchemy 2.x, Redis, Celery, MinIO, OpenAI API  
 > **Architecture :** Monolithe modulaire — DDD + Clean Architecture  
-> **Version du document :** 1.0
+> **Version du document :** 1.1 — précision mobile-first assuré et notes vocales, 30 octobre 2026
 
 ---
 
@@ -18,7 +18,9 @@ Le point différenciant est l’utilisation d’un LLM pour préparer et structu
 
 - Permettre à un assuré de créer un compte et de déclarer un sinistre.
 - Collecter les informations via un formulaire classique ou conversationnel.
-- Accepter des justificatifs : photos, PDF et documents.
+- Concevoir l’expérience assuré d’abord pour le téléphone, en conservant un parcours clavier et fichiers accessible.
+- Accepter des justificatifs : photos, PDF, documents et notes vocales enregistrées par l’assuré.
+- Transcrire les notes vocales de façon asynchrone, rattacher la transcription au média source et la présenter comme une suggestion à vérifier par un gestionnaire.
 - Extraire des informations utiles à partir du récit et des documents.
 - Identifier les informations manquantes et les incohérences.
 - Générer une synthèse structurée à destination du gestionnaire.
@@ -32,7 +34,8 @@ Le point différenciant est l’utilisation d’un LLM pour préparer et structu
 |---|---|
 | Authentification | Inscription, connexion, JWT, rôles |
 | Déclaration | Création et modification d’un dossier |
-| Documents | Upload, téléchargement sécurisé, statut de traitement |
+| Documents | Upload et téléchargement sécurisé des photos, PDF, documents et notes vocales ; statut de traitement |
+| Voix | Enregistrement explicite, envoi du vocal original, transcription asynchrone sourcée et vérifiable |
 | IA | Extraction, classification, complétude, synthèse |
 | Gestionnaire | Liste des dossiers, détail, correction, validation |
 | Workflow | Soumission, analyse, revue, demande de complément, clôture |
@@ -40,7 +43,7 @@ Le point différenciant est l’utilisation d’un LLM pour préparer et structu
 | Notifications | Notifications applicatives |
 | Administration | Gestion minimale des utilisateurs et des rôles |
 
-Le MVP sera d’abord une application web responsive. L’API sera conçue pour pouvoir être consommée ultérieurement par un client Flutter.
+Le MVP sera d’abord une application web responsive SvelteKit, mobile-first pour l’assuré et desktop-first pour le gestionnaire. L’API sera conçue pour pouvoir être consommée ultérieurement par un client Flutter. L’accès à la caméra ou au microphone n’est sollicité qu’après un geste explicite ; le parcours conserve un repli vers les fichiers ou la saisie texte. Les formats audio produits par les navigateurs sont détectés et alignés sur l’allowlist backend, plutôt que supposés identiques sur tous les téléphones. Le vocal original reste conservé comme justificatif ; sa transcription est une sortie asynchrone à provenance visible, jamais une décision.
 
 ### 1.3 Hors périmètre initial
 
@@ -1169,8 +1172,8 @@ Ne pas présenter le projet comme une simple application CRUD avec un chatbot. L
 
 ### 13.2 Scénario vidéo de démonstration (3 à 5 minutes)
 
-1. **Déclaration par l’assuré :** présenter un accident automobile, ajouter une description et joindre des photos.
-2. **Analyse IA :** montrer la classification, l’extraction des données et les informations manquantes.
+1. **Déclaration par l’assuré :** présenter un accident automobile depuis un téléphone, ajouter un récit textuel ou vocal et prendre/joindre des photos.
+2. **Analyse IA :** montrer la transcription vocale comme suggestion liée à l’audio source, puis la classification, l’extraction et les informations manquantes.
 3. **Traitement asynchrone :** montrer les statuts du job et le résultat enregistré.
 4. **Espace gestionnaire :** afficher la synthèse, les justificatifs et les champs extraits ; corriger une information.
 5. **Décision humaine :** demander un complément ou enregistrer une décision en montrant la traçabilité.
@@ -1193,8 +1196,9 @@ Ne pas présenter le projet comme une simple application CRUD avec un chatbot. L
 | Auth | JWT + RBAC + contrôle de propriété |
 | Tests | pytest + tests d’évaluation IA |
 | Déploiement | Docker + GitHub Actions |
-| Frontend de démonstration | SvelteKit responsive, consommant l’API |
-| Mobile | Flutter dans une phase ultérieure |
+| Frontend de démonstration | SvelteKit responsive, mobile-first assuré et desktop-first gestionnaire, consommant l’API |
+| Notes vocales | Capture navigateur après permission, upload sécurisé et transcription asynchrone vérifiable |
+| Mobile natif | Flutter dans une phase ultérieure |
 
 ### Ordre d’implémentation recommandé
 

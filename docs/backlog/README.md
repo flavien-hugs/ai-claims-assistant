@@ -1,6 +1,6 @@
 # Backlog GitHub — AI Claims Assistant
 
-Le backlog est organisé en **11 Epics et 42 Issues**. Il inclut désormais les tâches frontend nécessaires à l’application web responsive SvelteKit, prévue dans le cahier des charges. Chaque issue dispose d’un fichier détaillé avec sous-tâches, critères d’acceptation, labels et dépendances.
+Le backlog est organisé en **11 Epics et 43 Issues**. Il inclut l’application web responsive SvelteKit, mobile-first pour l’assuré (photos et notes vocales transcrites comme suggestions) et desktop-first pour le gestionnaire. L’application native Flutter reste hors MVP. Chaque issue dispose d’un fichier détaillé avec sous-tâches, critères d’acceptation, labels et dépendances.
 
 ## Mode d’utilisation GitHub
 
@@ -22,7 +22,7 @@ Le backlog est organisé en **11 Epics et 42 Issues**. Il inclut désormais les 
 | E02 | Déclarations et workflow des sinistres | P0 | 5 |
 | E03 | Documents et extraction de texte | P0 | 3 |
 | E04 | Traitements asynchrones et fiabilité | P0 | 3 |
-| E05 | Évaluation IA et LLM | P0 | 5 |
+| E05 | Évaluation IA et LLM | P0 | 6 |
 | E06 | Revue humaine et décisions | P1 | 3 |
 | E07 | Audit, sécurité et confidentialité | P0 | 2 |
 | E08 | Qualité, CI/CD et observabilité | P1 | 3 |
@@ -58,6 +58,7 @@ Le backlog est organisé en **11 Epics et 42 Issues**. Il inclut désormais les 
 | #023 | E05 | Implémenter classification, extraction et synthèse | P0 | type:feature,area:ai | #017,#022 |
 | #024 | E05 | Créer le dataset synthétique et l’évaluation IA | P1 | type:test,area:ai | #023 |
 | #025 | E05 | Tester les attaques prompt injection et les sorties trompeuses | P0 | type:security,area:ai | #023,#009 |
+| #043 | E05 | Transcrire les notes vocales comme suggestions IA vérifiables | P0 | type:feature,area:ai,area:documents | #016,#018,#019,#021 |
 | #026 | E06 | Créer l’affectation et la revue gestionnaire | P1 | type:feature,area:review | #009,#014 |
 | #027 | E06 | Permettre correction des données extraites et demande de complément | P1 | type:feature,area:review | #023,#026 |
 | #028 | E06 | Enregistrer une décision humaine et clôturer un dossier | P1 | type:feature,area:review | #026,#027 |
@@ -81,7 +82,7 @@ Le backlog est organisé en **11 Epics et 42 Issues**. Il inclut désormais les 
 - Sprint 0 : #001 à #005 — fondations.
 - Sprint 1 : #006 à #014 — identité et claims.
 - Sprint 2 : #015 à #020 — documents et asynchronisme.
-- Sprint 3 : #021 à #025 — LLM et évaluation.
+- Sprint 3 : #021 à #025 et #043 — LLM, transcription audio et évaluation.
 - Sprint 4 : #026 à #030 — revue humaine, audit et confidentialité.
 - Sprint 5 : #031 à #033 — tests backend, CI/CD et observabilité.
 - Sprint 6 : #037 à #039 — socle SvelteKit et parcours assuré, en s’appuyant sur les contrats backend disponibles.
@@ -90,7 +91,7 @@ Le backlog est organisé en **11 Epics et 42 Issues**. Il inclut désormais les 
 
 ## Correspondance avec GitHub
 
-Les identifiants locaux `#001` à `#036` correspondent aux issues GitHub `#1` à `#36`. Les nouvelles issues frontend locales `#037` à `#042` correspondent aux issues GitHub `#51` à `#56`. Les numéros GitHub `#47` à `#49` sont des Pull Requests ; l’Epic E10 est l’issue `#50`. Les Epics sont des issues séparées :
+Les identifiants locaux `#001` à `#036` correspondent aux issues GitHub `#1` à `#36`. Les issues frontend locales `#037` à `#042` correspondent aux issues GitHub `#51` à `#56`, et la nouvelle issue locale #043 de transcription audio correspond à l’issue GitHub #59. Les numéros GitHub `#47` à `#49` sont des Pull Requests ; les PR #57 et #58 suivent la numérotation GitHub partagée. L’Epic E10 est l’issue `#50`. Les Epics sont des issues séparées :
 
 | Epic | Issue GitHub |
 |---|---:|
@@ -106,4 +107,4 @@ Les identifiants locaux `#001` à `#036` correspondent aux issues GitHub `#1` à
 | E09 | [#45](https://github.com/flavien-hugs/ai-claims-assistant/issues/45) |
 | E10 | [#50](https://github.com/flavien-hugs/ai-claims-assistant/issues/50) |
 
-Les issues frontend sont [#51](https://github.com/flavien-hugs/ai-claims-assistant/issues/51) à [#56](https://github.com/flavien-hugs/ai-claims-assistant/issues/56), dans le même ordre que les identifiants locaux #037 à #042.
+Les issues frontend sont [#51](https://github.com/flavien-hugs/ai-claims-assistant/issues/51) à [#56](https://github.com/flavien-hugs/ai-claims-assistant/issues/56), dans le même ordre que les identifiants locaux #037 à #042. L’issue de transcription audio est [#59](https://github.com/flavien-hugs/ai-claims-assistant/issues/59) (locale #043).

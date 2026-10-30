@@ -12,7 +12,7 @@
 
     ## Sous-tâches
 
-    - [ ] Créer seed synthétique
+    - [ ] Créer un seed synthétique incluant au moins un vocal et sa transcription de démonstration
 - [ ] scénarios auto/habitation
 - [ ] comptes de démo
 - [ ] instructions de reset.

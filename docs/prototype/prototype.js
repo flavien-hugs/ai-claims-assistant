@@ -7,17 +7,18 @@ const app = {
   query: "",
   attachedFiles: [],
   draft: null,
+  isRecording: false,
   decisions: {},
   corrections: {},
   reviewStarted: {},
   complementSent: {},
   claims: [
-    { id: "CLM-2026-014", person: "Aïssata Kouadio", type: "Accident automobile", short: "Accident auto", date: "24 oct. 2026", isoDate: "2026-10-24", place: "Cocody, Abidjan", story: "J’étais arrêtée au feu sur le boulevard Latrille quand le véhicule derrière moi m’a percutée. Nous avons rempli un constat et pris des photos des véhicules.", documents: ["Photo du véhicule 01.jpg", "Constat amiable.pdf"], status: "En cours d’examen", tone: "warning", last: "Mis à jour aujourd’hui", initials: "AK", priority: "À examiner", missing: "Lieu à confirmer" },
+    { id: "CLM-2026-014", person: "Aïssata Kouadio", type: "Accident automobile", short: "Accident auto", date: "24 oct. 2026", isoDate: "2026-10-24", place: "Cocody, Abidjan", story: "J’étais arrêtée au feu sur le boulevard Latrille quand le véhicule derrière moi m’a percutée. Nous avons rempli un constat et pris des photos des véhicules.", audioTranscript: "J’étais au feu rouge et le véhicule derrière moi m’a percutée à l’arrière.", documents: ["Photo du véhicule 01.jpg", "Constat amiable.pdf", "Note vocale · 00:12.m4a"], status: "En cours d’examen", tone: "warning", last: "Mis à jour aujourd’hui", initials: "AK", priority: "À examiner", missing: "Lieu à confirmer" },
     { id: "CLM-2026-009", person: "Aïssata Kouadio", type: "Dégât des eaux", short: "Dégât des eaux", date: "12 sept. 2026", isoDate: "2026-09-12", place: "Marcory, Abidjan", story: "Une fuite sous l’évier a endommagé le meuble et une partie du sol de la cuisine.", documents: ["Photo cuisine.jpg"], status: "Pièce à fournir", tone: "accent", last: "Mis à jour le 25 sept.", initials: "AK", priority: "Complément attendu", missing: "Devis de réparation" },
     { id: "CLM-2026-004", person: "Aïssata Kouadio", type: "Vol de téléphone", short: "Vol de téléphone", date: "3 août 2026", status: "Dossier clôturé", tone: "success", last: "Clôturé le 16 août", initials: "AK", priority: "Clôturé", missing: "" }
   ],
   queue: [
-    { id: "CLM-2026-014", person: "Aïssata Kouadio", initials: "AK", type: "Accident automobile", received: "Aujourd’hui, 09:42", status: "À examiner", tone: "warning", ai: "Analyse prête", gap: "Lieu à confirmer", place: "Cocody, Abidjan", story: "J’étais arrêtée au feu sur le boulevard Latrille quand le véhicule derrière moi m’a percutée. Nous avons rempli un constat et pris des photos des véhicules.", documents: ["Photo du véhicule 01.jpg", "Constat amiable.pdf"], date: "24 octobre 2026" },
+    { id: "CLM-2026-014", person: "Aïssata Kouadio", initials: "AK", type: "Accident automobile", received: "Aujourd’hui, 09:42", status: "À examiner", tone: "warning", ai: "Analyse prête", gap: "Lieu à confirmer", place: "Cocody, Abidjan", story: "J’étais arrêtée au feu sur le boulevard Latrille quand le véhicule derrière moi m’a percutée. Nous avons rempli un constat et pris des photos des véhicules.", audioTranscript: "J’étais au feu rouge et le véhicule derrière moi m’a percutée à l’arrière.", documents: ["Photo du véhicule 01.jpg", "Constat amiable.pdf", "Note vocale · 00:12.m4a"], date: "24 octobre 2026" },
     { id: "CLM-2026-021", person: "Koffi N’Guessan", initials: "KN", type: "Dégât des eaux", received: "Aujourd’hui, 08:16", status: "À examiner", tone: "warning", ai: "Analyse prête", gap: "Devis manquant", place: "Yopougon, Abidjan", story: "Une canalisation a fui pendant la nuit et l’eau a atteint le salon.", documents: ["Photo du salon.jpg"], date: "30 octobre 2026" },
     { id: "CLM-2026-018", person: "Mariam Traoré", initials: "MT", type: "Accident automobile", received: "Hier, 16:08", status: "Complément reçu", tone: "accent", ai: "À relire", gap: "Nouvelle photo reçue", place: "Plateau, Abidjan", story: "Un deux-roues a heurté le côté droit de mon véhicule à faible vitesse.", documents: ["Vue latérale.jpg", "Photo complémentaire.jpg"], date: "29 octobre 2026" },
     { id: "CLM-2026-012", person: "Jean-Marc Yao", initials: "JY", type: "Bris de glace", received: "Hier, 13:27", status: "En cours de revue", tone: "neutral", ai: "À vérifier", gap: "—", place: "Cocody, Abidjan", story: "Un gravillon a fissuré le pare-brise sur la voie rapide.", documents: ["Pare-brise.jpg"], date: "29 octobre 2026" }
@@ -51,6 +52,7 @@ function currentClaim() {
 
 function syncChrome() {
   const insured = app.role === "insured";
+  document.body.classList.toggle("insured-mobile-shell", insured);
   document.querySelectorAll("[data-role]").forEach((button) => {
     const active = button.dataset.role === app.role;
     button.classList.toggle("is-active", active);
@@ -60,6 +62,13 @@ function syncChrome() {
   document.querySelector("#user-role").textContent = insured ? "Assurée" : "Gestionnaire sinistres";
   document.querySelector("#user-avatar").textContent = insured ? "AK" : "NK";
   document.querySelector("#top-avatar").textContent = insured ? "AK" : "NK";
+  const mobileTabbar = document.querySelector("#mobile-tabbar");
+  mobileTabbar.hidden = !insured;
+  mobileTabbar.querySelectorAll("[data-nav]").forEach((button) => {
+    const active = button.dataset.nav === app.route || (button.dataset.nav === "claims" && app.route === "claim");
+    button.toggleAttribute("aria-current", active);
+    if (active) button.setAttribute("aria-current", "page");
+  });
   const links = insured
     ? [["home", "Vue d’ensemble", "home"], ["claims", "Mes sinistres", "claims"]]
     : [["queue", "À examiner", "queue"]];
@@ -118,7 +127,7 @@ function insuredHome() {
         ${current ? `<div class="notice-block"><span aria-hidden="true">!</span><p><strong>Une pièce reste à fournir</strong>${esc(current.missing)}. Vous pouvez ajouter une précision à tout moment.<br><button class="text-link" type="button" data-claim="${current.id}">Ouvrir le dossier →</button></p></div>` : ""}
       </aside>
     </div>
-    ${app.draft ? `<button class="draft-resume" type="button" data-action="resume-draft"><span><strong>Reprendre votre déclaration</strong><span>${esc(app.draft.type || "Brouillon en cours")}${app.draft.place ? ` · ${esc(app.draft.place)}` : ""}</span></span><span aria-hidden="true">→</span></button>` : ""}`;
+    ${app.draft ? `<button class="draft-resume" type="button" data-action="resume-draft"><span><strong>Reprendre votre déclaration</strong><span>${esc(app.draft.type || "Brouillon en cours")}${app.draft.place ? ` · ${esc(app.draft.place)}` : ""}${app.draft.voiceClip ? " · Vocal prêt" : ""}</span></span><span aria-hidden="true">→</span></button>` : ""}`;
 }
 
 function claimsList() {
@@ -143,14 +152,15 @@ function newClaimView() {
             <div class="field"><label for="claim-type">Type de sinistre <span aria-hidden="true">*</span></label><select id="claim-type" name="type" required><option value="">Choisir un type</option>${["Accident automobile", "Dégât des eaux", "Vol", "Autre"].map((type) => `<option value="${type}" ${draft.type === type ? "selected" : ""}>${type}</option>`).join("")}</select></div>
             <div class="field"><label for="incident-date">Date de l’incident <span aria-hidden="true">*</span></label><input id="incident-date" name="date" type="date" required value="${esc(draft.date || "2026-10-30")}" max="2026-10-30"></div>
             <div class="field field--full"><label for="incident-place">Où cela s’est-il passé ? <span aria-hidden="true">*</span></label><input id="incident-place" name="place" autocomplete="street-address" required placeholder="Commune, quartier ou repère proche" value="${esc(draft.place || "")}"></div>
-            <div class="field field--full"><label for="incident-story">Racontez-nous ce qui s’est passé <span aria-hidden="true">*</span></label><textarea id="incident-story" name="story" required minlength="20" placeholder="Décrivez les faits simplement. Vous pourrez ajouter des précisions ensuite.">${esc(draft.story || "")}</textarea><span class="field-hint">Vous pouvez écrire à votre rythme. Les informations seront vérifiées pendant l’examen.</span></div>
+            <div class="field field--full"><label for="incident-story">Racontez-nous ce qui s’est passé</label><textarea id="incident-story" name="story" placeholder="Écrivez quelques mots ou utilisez l’enregistrement vocal ci-dessous.">${esc(draft.story || "")}</textarea><span class="field-hint">Saisissez au moins 20 caractères ou joignez un vocal. La transcription sera proposée à vérifier.</span></div>
+            <div class="field field--full"><section class="voice-capture" aria-labelledby="voice-title"><div class="voice-capture__heading"><strong id="voice-title">Vous préférez parler ?</strong><span>Enregistrez un vocal ; vous pourrez le réécouter et vérifier sa transcription avant l’envoi.</span></div><div class="voice-capture__actions"><button class="button button--secondary voice-record-button" type="button" data-action="toggle-voice" aria-pressed="${app.isRecording}">${app.isRecording ? "■ Arrêter l’enregistrement" : draft.voiceClip ? "↻ Refaire le vocal" : "● Enregistrer un vocal"}</button><label for="claim-voice" class="button button--quiet button--small">Joindre un audio existant</label><input class="media-input" id="claim-voice" type="file" accept="audio/*" aria-label="Choisir un enregistrement vocal existant"></div>${app.isRecording ? '<p class="recording-status" role="status"><span aria-hidden="true"></span> Enregistrement simulé en cours… Appuyez sur Arrêter pour terminer.</p>' : ""}${draft.voiceClip ? `<div class="voice-clip"><span class="voice-clip__icon" aria-hidden="true">♫</span><span class="voice-clip__copy"><strong>Note vocale · ${draft.voiceSource === "file" ? "fichier choisi" : "00:12"}</strong><span>${draft.voiceSource === "file" ? "Audio prêt · maquette" : "Enregistré · prêt à joindre"}</span></span><button type="button" class="text-link" data-action="preview-voice">Écouter</button><div class="voice-transcript" role="status"><strong>Transcription automatique · à vérifier</strong>${esc(draft.audioTranscript || "Transcription de démonstration en attente de traitement.")}<span class="source-tag">Source : note vocale · suggestion IA</span></div><button type="button" class="text-link" data-action="remove-voice">Supprimer le vocal</button></div>` : ""}<p class="voice-prototype-note">Interaction simulée : cette maquette ne demande pas l’accès au microphone et n’enregistre ni n’envoie d’audio réel.</p></section></div>
           </div>
         </div>
       </section>
       <section class="panel" style="margin-top:18px" aria-labelledby="documents-section">
         <div class="panel__header"><div class="panel__title"><h2 id="documents-section">Ajouter des justificatifs</h2><span>Vous pouvez aussi les transmettre plus tard.</span></div><span class="section-overline">02 / 02</span></div>
         <div class="panel__body">
-          <div class="upload-zone"><span class="upload-icon" aria-hidden="true">↑</span><span class="upload-copy"><strong>Choisir des fichiers</strong><span>Photos ou PDF · les fichiers restent sur cet appareil dans cette maquette</span></span><label class="button button--secondary button--small" for="claim-files">Parcourir</label><input id="claim-files" type="file" accept="image/*,.pdf" multiple aria-label="Choisir des justificatifs"></div>
+          <div class="upload-zone"><span class="upload-icon" aria-hidden="true">↑</span><span class="upload-copy"><strong>Ajouter des justificatifs</strong><span>Sur téléphone : photo directe ou galerie. Les fichiers restent sur cet appareil dans cette maquette.</span></span><label class="button button--secondary button--small" for="claim-photo">Prendre une photo</label><input class="media-input" id="claim-photo" type="file" accept="image/*" capture="environment" aria-label="Prendre ou choisir une photo"><label class="button button--secondary button--small" for="claim-files">Choisir un fichier</label><input class="media-input" id="claim-files" type="file" accept="image/*,.pdf" multiple aria-label="Choisir des justificatifs depuis les fichiers"></div>
           <div class="file-list" id="file-list" aria-live="polite"></div>
           <div class="quiet-note" style="margin-top:14px"><span aria-hidden="true">i</span><span>Les pièces sont contrôlées avant d’être examinées par l’équipe.</span></div>
           <div class="form-footer"><p class="form-footer__note">En envoyant cette déclaration, vous confirmez que les éléments transmis correspondent à votre récit. Un gestionnaire examinera votre dossier.</p><div class="button-group"><button class="button button--secondary" type="button" data-action="save-draft">Enregistrer le brouillon</button><button class="button button--primary" type="submit">Envoyer la déclaration <span aria-hidden="true">→</span></button></div></div>
@@ -174,12 +184,12 @@ function insuredClaimView() {
           <li><span class="timeline-dot"></span><div><strong>Décision communiquée</strong><span>À venir</span></div></li>
         </ol></div></section>
         <section class="panel"><div class="panel__header"><div class="panel__title"><h2>Vos justificatifs</h2><span>Les pièces reçues pour cette déclaration.</span></div><button class="button button--secondary button--small" type="button" data-action="add-demo-file">Ajouter une pièce</button></div><div class="panel__body">
-          ${(claim.documents || []).map((file, index) => `<div class="document-row"><span class="doc-icon" aria-hidden="true">${file.toLowerCase().endsWith(".pdf") ? "PDF" : "JPG"}</span><span class="doc-meta"><strong>${esc(file)}</strong><span>${claim.status === "Soumis à l’équipe" ? "Sélectionné pour cette maquette" : "Reçu · vérifié"}</span></span>${statusPill(claim.status === "Soumis à l’équipe" ? "À contrôler" : "Vérifié", claim.status === "Soumis à l’équipe" ? "warning" : "success")}</div>`).join("") || '<p class="empty-state">Aucune pièce jointe à ce dossier.</p>'}
+          ${(claim.documents || []).map((file) => { const audio = /\.(m4a|mp3|wav|ogg|webm)$/i.test(file); return `<div class="document-row"><span class="doc-icon" aria-hidden="true">${audio ? "AUDIO" : file.toLowerCase().endsWith(".pdf") ? "PDF" : "JPG"}</span><span class="doc-meta"><strong>${esc(file)}</strong><span>${audio ? "Original conservé · transcription liée" : claim.status === "Soumis à l’équipe" ? "Sélectionné pour cette maquette" : "Reçu · vérifié"}</span></span>${statusPill(audio ? "À vérifier" : claim.status === "Soumis à l’équipe" ? "À contrôler" : "Vérifié", audio || claim.status === "Soumis à l’équipe" ? "warning" : "success")}${audio ? '<button class="text-link" type="button" data-action="preview-voice">Écouter</button>' : ""}</div>`; }).join("") || '<p class="empty-state">Aucune pièce jointe à ce dossier.</p>'}
         </div></section>
       </div>
       <aside class="detail-aside">
         <section class="follow-panel"><div class="follow-panel__top"><h3>À savoir</h3>${statusPill("Revue humaine", "neutral")}</div><p style="color:var(--ink-2);font-size:11px">Un gestionnaire vérifie les informations et les justificatifs. Une analyse automatique peut préparer le dossier, mais ne prend pas la décision.</p><div class="subtle-rule"></div><div class="step-copy"><strong>Prochaine étape</strong><span>Le gestionnaire peut vous contacter si un élément doit être précisé.</span></div></section>
-        <section class="follow-panel"><div class="follow-panel__top"><h3>Informations déclarées</h3></div><div class="data-list"><div class="data-row"><span class="data-label">Date</span><span class="data-value">${esc(claim.date)}</span></div><div class="data-row"><span class="data-label">Lieu</span><span class="data-value">${esc(claim.place || "Non renseigné")}</span></div><div class="data-row"><span class="data-label">Description</span><span class="data-value">${esc(claim.story || "Non renseignée")}</span></div></div></section>
+        <section class="follow-panel"><div class="follow-panel__top"><h3>Informations déclarées</h3></div><div class="data-list"><div class="data-row"><span class="data-label">Date</span><span class="data-value">${esc(claim.date)}</span></div><div class="data-row"><span class="data-label">Lieu</span><span class="data-value">${esc(claim.place || "Non renseigné")}</span></div><div class="data-row"><span class="data-label">Description</span><span class="data-value">${esc(claim.story || "Non renseignée")}</span></div></div>${claim.audioTranscript ? `<div class="voice-transcript"><strong>Transcription du vocal · suggestion à vérifier</strong>${esc(claim.audioTranscript)}<span class="source-tag">Source : note vocale jointe</span></div>` : ""}</section>
       </aside>
     </div>`;
 }
@@ -215,8 +225,8 @@ function managerReview() {
     ${panel}
     <div class="detail-layout">
       <div class="detail-main">
-        <section class="panel"><div class="panel__header"><div class="panel__title"><h2>Résumé de la déclaration</h2><span>Récit de l’assuré · source : déclaration</span></div><button class="button button--secondary button--small" type="button" data-action="start-review">${app.reviewStarted[claim.id] ? "Revue démarrée" : "Démarrer la revue"}</button></div><div class="panel__body"><p style="max-width:72ch;color:var(--ink-2);font-size:12px;line-height:1.7">« ${esc(claim.story || "Aucun récit fourni.")} »</p><div class="subtle-rule"></div><div class="detail-meta"><span>Déclaré le ${esc(claim.date)}</span><span>Lieu déclaré : ${esc(claim.place || "Non renseigné")}</span></div></div></section>
-        <section class="panel"><div class="panel__header"><div class="panel__title"><h2>Justificatifs</h2><span>Pièces transmises par l’assuré</span></div><span class="tagline"><i aria-hidden="true"></i> ${claim.ai === "En attente" ? "À contrôler" : "Contrôles fichiers passés"}</span></div><div class="panel__body">${(claim.documents || []).map((file) => `<div class="document-row"><span class="doc-icon" aria-hidden="true">${file.toLowerCase().endsWith(".pdf") ? "PDF" : "JPG"}</span><span class="doc-meta"><strong>${esc(file)}</strong><span>Donnée de démonstration · fichier non transmis</span></span>${statusPill(claim.ai === "En attente" ? "À contrôler" : "Vérifié", claim.ai === "En attente" ? "warning" : "success")}<button class="text-link" type="button" data-action="preview-file">Aperçu</button></div>`).join("") || '<p class="empty-state">Aucune pièce jointe transmise.</p>'}</div></section>
+        <section class="panel"><div class="panel__header"><div class="panel__title"><h2>Résumé de la déclaration</h2><span>Récit de l’assuré · source : déclaration</span></div><button class="button button--secondary button--small" type="button" data-action="start-review">${app.reviewStarted[claim.id] ? "Revue démarrée" : "Démarrer la revue"}</button></div><div class="panel__body">${claim.story ? `<p style="max-width:72ch;color:var(--ink-2);font-size:12px;line-height:1.7">« ${esc(claim.story)} »</p>` : '<p class="empty-state">Aucun récit texte. Consultez la note vocale et sa transcription ci-dessous.</p>'}${claim.audioTranscript ? `<div class="voice-transcript"><strong>Transcription automatique · suggestion à vérifier</strong>${esc(claim.audioTranscript)}<span class="source-tag">Source : note vocale jointe · donnée de démonstration</span></div>` : ""}<div class="subtle-rule"></div><div class="detail-meta"><span>Déclaré le ${esc(claim.date)}</span><span>Lieu déclaré : ${esc(claim.place || "Non renseigné")}</span></div></div></section>
+        <section class="panel"><div class="panel__header"><div class="panel__title"><h2>Justificatifs</h2><span>Pièces transmises par l’assuré</span></div><span class="tagline"><i aria-hidden="true"></i> ${claim.ai === "En attente" ? "À contrôler" : "Contrôles fichiers passés"}</span></div><div class="panel__body">${(claim.documents || []).map((file) => { const audio = /\.(m4a|mp3|wav|ogg|webm)$/i.test(file); return `<div class="document-row"><span class="doc-icon" aria-hidden="true">${audio ? "AUDIO" : file.toLowerCase().endsWith(".pdf") ? "PDF" : "JPG"}</span><span class="doc-meta"><strong>${esc(file)}</strong><span>${audio ? "Original conservé · transcription liée" : "Donnée de démonstration · fichier non transmis"}</span></span>${statusPill(audio ? claim.audioTranscript ? "À vérifier" : "Transcription en attente" : claim.ai === "En attente" ? "À contrôler" : "Vérifié", audio || claim.ai === "En attente" ? "warning" : "success")}<button class="text-link" type="button" data-action="${audio ? "preview-voice" : "preview-file"}">${audio ? "Écouter" : "Aperçu"}</button></div>`; }).join("") || '<p class="empty-state">Aucune pièce jointe transmise.</p>'}</div></section>
         <section class="panel"><div class="panel__header"><div class="panel__title"><h2>Historique</h2><span>Actions enregistrées sur le dossier</span></div><button class="text-link" type="button" data-action="history">Tout voir</button></div><div class="panel__body"><ol class="timeline"><li class="is-done"><span class="timeline-dot"></span><div><strong>Déclaration reçue</strong><span>Aïssata · 24 oct., 09:42</span></div></li><li class="is-done"><span class="timeline-dot"></span><div><strong>Analyse préparée</strong><span>Système · 24 oct., 10:02</span></div></li><li class="is-current"><span class="timeline-dot"></span><div><strong>Revue humaine</strong><span>Nadia · en cours</span></div></li><li><span class="timeline-dot"></span><div><strong>Décision</strong><span>À enregistrer</span></div></li></ol></div></section>
       </div>
       <aside class="detail-aside">
@@ -262,6 +272,21 @@ function renderFiles() {
   const list = document.querySelector("#file-list");
   if (!list) return;
   list.innerHTML = app.attachedFiles.map((file, index) => `<div class="file-item"><span class="doc-icon" aria-hidden="true">${file.toLowerCase().endsWith(".pdf") ? "PDF" : "IMG"}</span><span>${esc(file)}</span><small>Prêt dans cette maquette</small><button type="button" class="file-remove" data-remove-file="${index}" aria-label="Retirer ${esc(file)}">×</button></div>`).join("");
+}
+
+function storeClaimDraft(form) {
+  if (!form) return;
+  const data = new FormData(form);
+  app.draft = {
+    ...app.draft,
+    type: String(data.get("type") || ""),
+    date: String(data.get("date") || ""),
+    place: String(data.get("place") || ""),
+    story: String(data.get("story") || ""),
+    voiceClip: Boolean(app.draft?.voiceClip),
+    audioTranscript: app.draft?.audioTranscript || "",
+    voiceSource: app.draft?.voiceSource || "recording"
+  };
 }
 
 function goto(route) {
@@ -324,12 +349,32 @@ document.addEventListener("click", (event) => {
     target.setAttribute("aria-expanded", String(open));
   } else if (action === "save-draft") {
     const form = document.querySelector("#claim-form");
-    const data = new FormData(form);
-    app.draft = { type: String(data.get("type") || ""), date: String(data.get("date") || ""), place: String(data.get("place") || ""), story: String(data.get("story") || "") };
+    storeClaimDraft(form);
     announce("Brouillon enregistré", "Vos saisies restent dans cette maquette.");
     goto("home");
   } else if (action === "resume-draft") {
     goto("new");
+  } else if (action === "toggle-voice") {
+    storeClaimDraft(document.querySelector("#claim-form"));
+    if (app.isRecording) {
+      app.isRecording = false;
+      app.draft.voiceClip = true;
+      app.draft.voiceSource = "recording";
+      app.draft.audioTranscript = "Je roulais vers le Plateau et un véhicule m’a percuté à l’arrière au feu rouge.";
+      announce("Vocal prêt à joindre", "Transcription de démonstration disponible, à vérifier.");
+    } else {
+      app.isRecording = true;
+      announce("Enregistrement simulé", "Aucun accès au microphone n’est demandé par cette maquette.", "warning");
+    }
+    render();
+    requestAnimationFrame(() => root.querySelector("[data-action='toggle-voice']")?.focus({ preventScroll: true }));
+  } else if (action === "remove-voice") {
+    app.draft = { ...app.draft, voiceClip: false, audioTranscript: "" };
+    app.isRecording = false;
+    render();
+    announce("Vocal retiré du brouillon");
+  } else if (action === "preview-voice") {
+    announce("Aperçu vocal simulé", "La maquette ne contient aucun enregistrement audio réel.", "warning");
   } else if (action === "request-complement") {
     app.panel = app.panel === "complement" ? "" : "complement";
     render();
@@ -377,15 +422,24 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("change", (event) => {
-  if (event.target.id === "claim-files") {
+  if (["claim-files", "claim-photo", "claim-voice"].includes(event.target.id)) {
     app.attachedFiles.push(...Array.from(event.target.files || []).map((file) => file.name));
+    if (event.target.id === "claim-voice" && event.target.files?.length) {
+      storeClaimDraft(document.querySelector("#claim-form"));
+      app.draft.voiceClip = true;
+      app.draft.voiceSource = "file";
+      app.draft.audioTranscript = "";
+    }
+    if (["claim-files", "claim-photo"].includes(event.target.id)) storeClaimDraft(document.querySelector("#claim-form"));
     renderFiles();
     if (app.attachedFiles.length) announce("Fichier sélectionné", "Il reste sur votre appareil et n’est pas transmis.");
+    if (event.target.id === "claim-voice") render();
     event.target.value = "";
   }
 });
 
 document.addEventListener("input", (event) => {
+  if (event.target.closest("#claim-form") && event.target.id !== "queue-search") storeClaimDraft(document.querySelector("#claim-form"));
   if (event.target.id === "queue-search") {
     const position = event.target.selectionStart;
     app.query = event.target.value;
@@ -407,11 +461,20 @@ document.addEventListener("submit", (event) => {
     const form = event.target;
     if (!form.reportValidity()) return;
     const data = new FormData(form);
+    const story = String(data.get("story") || "").trim();
+    if (!app.draft?.voiceClip && story.length < 20) {
+      const storyField = form.elements.namedItem("story");
+      storyField.setCustomValidity("Racontez les faits (au moins 20 caractères) ou joignez une note vocale.");
+      storyField.reportValidity();
+      storyField.setCustomValidity("");
+      return;
+    }
+    if (story.length > 0 && story.length < 20 && !app.draft?.voiceClip) return;
     const claim = {
-      id: "CLM-2026-024", person: "Aïssata Kouadio", type: String(data.get("type")), short: String(data.get("type")), isoDate: String(data.get("date")), date: new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric" }).format(new Date(`${String(data.get("date"))}T12:00:00`)), place: String(data.get("place")), story: String(data.get("story")), documents: [...app.attachedFiles], status: "Soumis à l’équipe", tone: "warning", last: "À l’instant", initials: "AK", priority: "Nouveau dossier", missing: ""
+      id: "CLM-2026-024", person: "Aïssata Kouadio", type: String(data.get("type")), short: String(data.get("type")), isoDate: String(data.get("date")), date: new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric" }).format(new Date(`${String(data.get("date"))}T12:00:00`)), place: String(data.get("place")), story, audioTranscript: app.draft?.audioTranscript || "", documents: [...app.attachedFiles, ...(app.draft?.voiceClip && !app.attachedFiles.some((file) => /\.(m4a|mp3|wav|ogg|webm)$/i.test(file)) ? ["Note vocale · 00:12.m4a"] : [])], status: "Soumis à l’équipe", tone: "warning", last: "À l’instant", initials: "AK", priority: "Nouveau dossier", missing: ""
     };
     app.claims.unshift(claim);
-    app.queue.unshift({ id: claim.id, person: claim.person, initials: claim.initials, type: claim.type, received: "À l’instant", status: "À examiner", tone: "warning", ai: "En attente", gap: "Nouvelle déclaration", place: claim.place, story: claim.story, documents: claim.documents, date: claim.date });
+    app.queue.unshift({ id: claim.id, person: claim.person, initials: claim.initials, type: claim.type, received: "À l’instant", status: "À examiner", tone: "warning", ai: "En attente", gap: "Nouvelle déclaration", place: claim.place, story: claim.story, audioTranscript: claim.audioTranscript, documents: claim.documents, date: claim.date });
     app.selectedClaim = claim.id;
     app.draft = null;
     app.attachedFiles = [];
