@@ -60,5 +60,5 @@ Le fichier de l’Epic E08 contenait un slash dans son chemin (`ci/cd`), ce qui 
 ## Points restant à traiter
 
 - L’image `minio/minio:latest` n’est plus récupérable. Elle a été remplacée par Silo après vérification de compatibilité et test effectif de démarrage/healthchecks. Ce choix est documenté dans ADR-006.
-- Le dépôt distant n’a pas de branche `main` (vérification GitHub : 404). La PR ne peut pas être ouverte sans branche de base. La contrainte de ne jamais pousser directement sur `main` est maintenue.
+- La branche distante `main` a été créée avec un commit d’initialisation vide ; aucun fichier du projet n’a été poussé directement sur `main`. La branche de travail la cible dans la PR [#47](https://github.com/flavien-hugs/ai-claims-assistant/pull/47).
 - L’authentification, les endpoints de sinistre, les modèles SQLAlchemy et les migrations restent des fonctionnalités backlog, pas des fonctions opérationnelles.
