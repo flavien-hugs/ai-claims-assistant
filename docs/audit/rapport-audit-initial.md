@@ -40,7 +40,7 @@ Le fichier de l’Epic E08 contenait un slash dans son chemin (`ci/cd`), ce qui 
 - Import du starter et conservation des décisions, modèles de backlog et documentation d’origine.
 - Configuration pytest du chemin `src/` et du scope de boucle asynchrone.
 - Readiness asynchrone qui sonde PostgreSQL et Redis, retourne `503` si une dépendance échoue et n’expose pas le détail des erreurs internes.
-- Healthcheck MinIO utilisant `mc ready local` ; l’image officielle ClamAV fournit son propre contrôle de santé.
+- Image MinIO Community non récupérable remplacée dans le Compose local par Silo, fork maintenu compatible avec le protocole S3 et les variables MinIO ; image épinglée et contrôlée avec `mc ready local`. L’image officielle ClamAV fournit son propre contrôle de santé.
 - Corrections Ruff, compatibilité mypy explicitée aux frontières Celery, et tests unitaires du cas d’usage de création.
 - Workflow CI pour Python 3.12 : tests, Ruff, mypy, audit des dépendances et build Docker.
 - Correction du chemin E08, création des 29 labels, des 36 Issues et des 10 Epics GitHub ; liens des issues vers leurs Epics et correspondance documentée dans le backlog.
@@ -57,6 +57,6 @@ Le fichier de l’Epic E08 contenait un slash dans son chemin (`ci/cd`), ce qui 
 
 ## Points restant à traiter
 
-- Les conteneurs n’ont pas été démarrés : le socket Docker n’est pas accessible dans le sandbox. La configuration Compose a seulement été validée statiquement.
+- Le premier démarrage Docker a échoué car `minio/minio:latest` ne peut plus être récupérée. L’image a été remplacée par Silo après vérification de compatibilité ; le redémarrage et les healthchecks restent à confirmer.
 - Le dépôt distant n’a pas de branche `main` (vérification GitHub : 404). La PR ne peut pas être ouverte sans branche de base. La contrainte de ne jamais pousser directement sur `main` est maintenue.
 - L’authentification, les endpoints de sinistre, les modèles SQLAlchemy et les migrations restent des fonctionnalités backlog, pas des fonctions opérationnelles.

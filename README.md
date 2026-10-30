@@ -7,7 +7,7 @@ Plateforme de déclaration et de préanalyse de sinistres d’assurance, avec ex
 - Python 3.12 / FastAPI / Pydantic v2
 - PostgreSQL / SQLAlchemy 2.x async / Alembic
 - Redis / Celery
-- MinIO / ClamAV
+- Stockage S3 compatible MinIO (Silo en développement local) / ClamAV
 - pytest / Ruff / mypy
 - Docker Compose
 

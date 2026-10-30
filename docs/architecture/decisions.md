@@ -19,3 +19,7 @@
 ## ADR-005 — Données de démonstration
 **Décision :** utiliser exclusivement des données synthétiques dans le dépôt et la démo publique.  
 **Motif :** éviter toute exposition de données personnelles ou de documents réels.
+
+## ADR-006 — Stockage objet local compatible MinIO
+**Décision :** utiliser l’image Silo maintenue, épinglée à une version, pour le service de stockage objet du Compose de développement.  
+**Motif :** l’image MinIO Community référencée par le starter n’est plus récupérable ; le projet MinIO Community est archivé et distribué en source. Silo est un fork compatible qui conserve l’API S3, les variables `MINIO_*`, la commande serveur et le format de données. L’application reste découplée du fournisseur via son port de stockage objet ; aucun adaptateur de stockage métier n’est encore implémenté.
