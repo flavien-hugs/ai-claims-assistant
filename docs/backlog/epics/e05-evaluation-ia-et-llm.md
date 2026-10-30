@@ -1,8 +1,8 @@
 # E05 — Évaluation IA et LLM
 > Issue GitHub : [#42](https://github.com/flavien-hugs/ai-claims-assistant/issues/42)
 
-**Type :** Epic  
-**Priorité :** P0  
+**Type :** Epic<br>
+**Priorité :** P0<br>
 **Label :** `#E05`
 
 ## Objectif
