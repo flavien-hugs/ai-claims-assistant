@@ -1,7 +1,7 @@
 from apps.worker.celery_app import celery_app
 
 
-@celery_app.task(name="claims.health_check")  # type: ignore[untyped-decorator]
+@celery_app.task(name="claims.health_check")
 def health_check() -> str:
     return "worker-ok"
 

@@ -72,8 +72,11 @@ docker compose up --build
 - Documentation OpenAPI : <http://localhost:8000/docs>
 - Liveness : <http://localhost:8000/health/live>
 - Readiness (PostgreSQL et Redis) : <http://localhost:8000/health/ready>
+- Frontend SvelteKit : <http://localhost:3000>
 
 Les identifiants et secrets de `.env.example` sont réservés au développement local. Ne pas les réutiliser en staging ou en production.
+
+Le frontend peut aussi être lancé indépendamment de Docker depuis `apps/web` : copier `.env.example` vers `.env`, exécuter `npm ci`, puis `npm run dev`. L’URL de l’API (`API_BASE_URL`) reste une configuration serveur et n’est pas incluse dans le bundle navigateur.
 
 ## Tests et contrôles
 
@@ -92,6 +95,7 @@ mypy src
 
 - `src/claims_assistant/` : modules métier et couches DDD.
 - `apps/api/` : composition et démarrage de l’API FastAPI.
+- `apps/web/` : application SvelteKit avec passerelle serveur same-origin et interfaces assuré/gestionnaire.
 - `apps/worker/` : application et tâches Celery.
 - `migrations/` : migrations Alembic.
 - `tests/` : tests unitaires et d’intégration existants.

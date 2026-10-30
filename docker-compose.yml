@@ -1,4 +1,24 @@
 services:
+  web:
+    build: ./apps/web
+    environment:
+      API_BASE_URL: http://api:8000/api/v1
+      HOST: 0.0.0.0
+      PORT: 3000
+      BODY_SIZE_LIMIT: 25M
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
   api:
     build: .
     command: uvicorn apps.api.main:app --host 0.0.0.0 --port 8000 --reload

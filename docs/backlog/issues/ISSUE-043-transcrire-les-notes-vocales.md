@@ -36,6 +36,7 @@ Le parcours mobile-first permet à l’assuré d’enregistrer une note vocale c
 - Ne pas supposer un MIME navigateur unique. Vérifier formats, limites, HTTPS et permissions caméra/microphone aux frontières d’API.
 - Appliquer les décisions de minimisation, conservation et suppression définies dans #030 au vocal et à sa transcription.
 - Mettre à jour le contrat OpenAPI, les tests d’intégration et la documentation au moment de l’implémentation.
+- L’ADR [ADR-002](../../architecture/decisions/adr-002-transcription-provider.md) cadre le POC comparatif Azure AI Speech / OpenAI et les validations préalables ; aucun fournisseur n’est autorisé en production par ce cadrage seul.
 
 ---
 
