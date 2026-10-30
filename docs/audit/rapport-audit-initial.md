@@ -53,10 +53,12 @@ Le fichier de l’Epic E08 contenait un slash dans son chemin (`ci/cd`), ce qui 
 - `mypy src apps` : passe avec les dépendances isolées fraîchement résolues.
 - `pip check` dans le venv : aucune dépendance cassée.
 - `docker compose config -q` : passe avec les valeurs de `.env.example`.
+- `docker compose up --build -d` : build API/worker réussi ; PostgreSQL, Redis, Silo et ClamAV `healthy` ; API et worker démarrés.
+- `/health/ready` sur la stack : HTTP 200, PostgreSQL et Redis `ok`. La stack a ensuite été arrêtée en conservant les volumes.
 - `alembic heads` : aucune révision ; le starter ne contient pas encore de migration métier.
 
 ## Points restant à traiter
 
-- Le premier démarrage Docker a échoué car `minio/minio:latest` ne peut plus être récupérée. L’image a été remplacée par Silo après vérification de compatibilité ; le redémarrage et les healthchecks restent à confirmer.
+- L’image `minio/minio:latest` n’est plus récupérable. Elle a été remplacée par Silo après vérification de compatibilité et test effectif de démarrage/healthchecks. Ce choix est documenté dans ADR-006.
 - Le dépôt distant n’a pas de branche `main` (vérification GitHub : 404). La PR ne peut pas être ouverte sans branche de base. La contrainte de ne jamais pousser directement sur `main` est maintenue.
 - L’authentification, les endpoints de sinistre, les modèles SQLAlchemy et les migrations restent des fonctionnalités backlog, pas des fonctions opérationnelles.
