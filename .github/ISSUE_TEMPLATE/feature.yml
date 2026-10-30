@@ -1,0 +1,41 @@
+name: Feature / User story
+description: Proposer une fonctionnalité pour AI Claims Assistant
+title: "[FEATURE] "
+labels: ["type:feature"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexte et problème
+      description: Quel besoin utilisateur ou métier cette issue couvre-t-elle ?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Périmètre
+      description: Décrire ce qui est inclus et exclu.
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Sous-tâches
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critères d’acceptation
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dépendances / notes techniques
