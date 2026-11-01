@@ -6,26 +6,27 @@
     **Labels :** type:feature,area:claims  
     **Dépendances :** #003
 
-    ## Contexte
+## Contexte
 
-    Implémenter l’agrégat Claim et les transitions autorisées.
+Implémenter l’agrégat Claim et les transitions autorisées.
 
-    ## Sous-tâches
+## Sous-tâches
 
-    - [ ] Créer Claim, ClaimStatus, ClaimReference
-- [ ] implémenter transition_to
-- [ ] définir invariants
-- [ ] tests unitaires.
+- [x] Créer `Claim`, `ClaimStatus`, `ClaimType` et `ClaimReference`.
+- [x] Implémenter `transition_to` avec contrôle de version optimiste.
+- [x] Définir les invariants d’état, de type, de description et d’horodatage.
+- [x] Ajouter les tests unitaires des invariants et transitions.
 
-    ## Critères d’acceptation
+## Critères d’acceptation
 
-    - [ ] Transitions valides acceptées
-- [ ] transitions interdites rejetées
-- [ ] horodatage et version mis à jour
-- [ ] aucun statut arbitraire accepté.
+- [x] Transitions valides acceptées.
+- [x] Transitions interdites et statuts inconnus rejetés.
+- [x] Horodatage de soumission et version mis à jour à chaque transition.
+- [x] Aucun statut ou type de sinistre arbitraire accepté.
+- [x] Référence validée au format `CLM-YYYY-NNNNNN`.
 
-    ## Notes d’implémentation
+## Notes d’implémentation
 
-    - Respecter les frontières DDD et les règles Clean Architecture.
-    - Ajouter ou mettre à jour les tests pertinents.
-    - Mettre à jour la documentation et les exemples de configuration.
+- Respecter les frontières DDD/Clean Architecture.
+- Ajouter ou mettre à jour les tests pertinents.
+- Mettre à jour la documentation et les exemples de configuration.
