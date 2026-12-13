@@ -2,7 +2,7 @@
 
 **AI Claims Assistant** est un projet de MVP visant à rendre la déclaration et la préanalyse d’un sinistre plus structurées et plus faciles à suivre. Il s’adresse à deux acteurs : l’assuré, qui décrit l’incident et transmet ses justificatifs, et le gestionnaire, qui examine le dossier et reste responsable de la décision.
 
-> Le projet est actuellement un socle technique en cours de construction. Le parcours métier complet, l’interface web, l’authentification, les modèles de données, le stockage documentaire et l’intégration IA ne sont pas encore implémentés. Le backlog dans [`docs/backlog/`](docs/backlog/README.md) décrit le périmètre à réaliser.
+> Le projet est actuellement un socle technique en cours de construction. Le parcours métier complet, l’interface web, l’authentification, les modèles de données, le stockage documentaire et l’intégration IA ne sont pas encore implémentés. Le backlog dans [`docs/backlog/`](docs/backlog/readme.md) décrit le périmètre à réaliser.
 
 ## Le contexte et le problème
 
@@ -56,7 +56,7 @@ Les dépendances vont vers le cœur métier : le domaine ne dépend ni de FastAP
 | Qualité | pytest, Ruff, mypy |
 | Environnement local | Docker, Docker Compose |
 
-Les décisions d’architecture détaillées sont consignées dans [`docs/architecture/decisions.md`](docs/architecture/decisions.md), et les exigences de référence dans le [cahier des charges technique](docs/CAHIER-DES-CHARGES-TECHNIQUE.md).
+Les décisions d’architecture détaillées sont consignées dans [`docs/architecture/decisions.md`](docs/architecture/decisions.md), et les exigences de référence dans le [cahier des charges technique](docs/cahier-des-charges-technique.md).
 
 ## Démarrage local
 
@@ -89,7 +89,7 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 pytest
 ruff check .
-mypy src apps
+mypy modules apps
 ```
 
 Frontend, avec Node.js 24 :
@@ -105,13 +105,15 @@ npm run build
 ## Structure du dépôt
 
 - `backend/` : API FastAPI, worker Celery, domaine et migrations (voir `backend/README.md`).
-  - `backend/src/claims_assistant/` : modules métier et couches DDD.
+  - `backend/modules/` : modules métier (bounded contexts) et couches DDD.
   - `backend/apps/api/` : composition et démarrage de l’API FastAPI.
   - `backend/apps/worker/` : application et tâches Celery.
   - `backend/migrations/` : migrations Alembic.
   - `backend/tests/` : tests unitaires et d’intégration existants.
 - `frontend/` : application SvelteKit avec passerelle serveur same-origin et interfaces assuré/gestionnaire (voir `frontend/README.md`).
 - `docker-compose.yml` : orchestration locale du frontend, du backend et des services d’infrastructure.
+- `docs/design.md` : principes de design de l’interface.
+- `docs/backlog_github.md` : point d’entrée du backlog GitHub.
 - `docs/backlog/` : Epics, Issues, sous-tâches et critères d’acceptation.
 - `docs/architecture/` : décisions et notes d’architecture.
 - `docs/audit/` : rapport d’audit initial.
@@ -126,4 +128,10 @@ npm run build
 
 ## Contribuer
 
-Le backlog de référence est maintenu dans [`docs/backlog/`](docs/backlog/README.md). Les demandes de changement doivent être proposées par Pull Request vers `develop` ; `main` reste la branche par défaut du dépôt.
+Le backlog de référence est maintenu dans [`docs/backlog/`](docs/backlog/readme.md). Les demandes de changement doivent être proposées par Pull Request vers `develop` ; `main` reste la branche par défaut du dépôt.
+
+Conventions :
+
+- Seul le propriétaire du dépôt peut fusionner une Pull Request dans `main` ou y effectuer un push forcé.
+- Les fichiers Markdown de `docs/` sont nommés en minuscules ; la CI rejette tout fichier qui ne respecte pas cette règle.
+- Les documents transverses (`design.md`, `backlog_github.md`) sont placés à la racine de `docs/`.

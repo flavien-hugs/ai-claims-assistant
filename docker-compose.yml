@@ -31,7 +31,7 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - ./backend/src:/app/src
+      - ./backend/modules:/app/modules
       - ./backend/apps:/app/apps
     depends_on:
       postgres:
@@ -50,7 +50,7 @@ services:
       S3_ENDPOINT: http://minio:9000
       CLAMAV_HOST: clamav
     volumes:
-      - ./backend/src:/app/src
+      - ./backend/modules:/app/modules
       - ./backend/apps:/app/apps
     depends_on:
       postgres:

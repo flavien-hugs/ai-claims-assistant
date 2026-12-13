@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 from uuid import UUID
 
-from claims_assistant.claims.domain.entities import Claim
-from claims_assistant.claims.domain.repositories import ClaimRepository
+from modules.claims.domain.entities import Claim
+from modules.claims.domain.repositories import ClaimRepository
 
 
 @dataclass(frozen=True)

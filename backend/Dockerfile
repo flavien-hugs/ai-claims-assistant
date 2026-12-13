@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     rm -rf /var/lib/apt/lists/*
 
 COPY pyproject.toml README.md ./
-COPY src ./src
+COPY modules ./modules
 COPY apps ./apps
 COPY migrations ./migrations
 COPY alembic.ini ./
