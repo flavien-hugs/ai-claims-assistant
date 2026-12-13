@@ -13,6 +13,7 @@
 | `type:docs` | Gris clair | Documentation |
 | `area:foundation` | Bleu | Socle |
 | `area:api` | Bleu | API |
+| `area:frontend` | Bleu | Interface web responsive SvelteKit |
 | `area:domain` | Indigo | Domaine |
 | `area:database` | Turquoise | Données |
 | `area:identity` | Violet | Identité |

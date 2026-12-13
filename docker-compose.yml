@@ -1,6 +1,26 @@
 services:
+  web:
+    build: ./frontend
+    environment:
+      API_BASE_URL: http://api:8000/api/v1
+      HOST: 0.0.0.0
+      PORT: 3000
+      BODY_SIZE_LIMIT: 25M
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
   api:
-    build: .
+    build: ./backend
     command: uvicorn apps.api.main:app --host 0.0.0.0 --port 8000 --reload
     env_file: .env
     environment:
@@ -11,8 +31,8 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - ./src:/app/src
-      - ./apps:/app/apps
+      - ./backend/modules:/app/modules
+      - ./backend/apps:/app/apps
     depends_on:
       postgres:
         condition: service_healthy
@@ -21,7 +41,7 @@ services:
     restart: unless-stopped
 
   worker:
-    build: .
+    build: ./backend
     command: celery -A apps.worker.celery_app worker --loglevel=INFO
     env_file: .env
     environment:
@@ -30,8 +50,8 @@ services:
       S3_ENDPOINT: http://minio:9000
       CLAMAV_HOST: clamav
     volumes:
-      - ./src:/app/src
-      - ./apps:/app/apps
+      - ./backend/modules:/app/modules
+      - ./backend/apps:/app/apps
     depends_on:
       postgres:
         condition: service_healthy

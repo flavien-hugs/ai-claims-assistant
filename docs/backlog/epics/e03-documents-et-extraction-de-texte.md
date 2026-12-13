@@ -7,7 +7,7 @@
 
     ## Objectif
 
-    Téléverser, sécuriser, stocker et préparer les pièces justificatives pour l’analyse.
+Téléverser, sécuriser, stocker et préparer les photos, documents et notes vocales pour l’analyse. La transcription audio est une sortie asynchrone distincte de l’OCR et reste rattachée au vocal original.
 
     ## Issues enfants
 
