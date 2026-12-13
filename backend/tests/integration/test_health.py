@@ -2,6 +2,7 @@ from unittest.mock import AsyncMock
 
 import httpx
 import pytest
+
 from apps.api import main
 from apps.api.main import app
 

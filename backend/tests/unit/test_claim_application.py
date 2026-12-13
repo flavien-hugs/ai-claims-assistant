@@ -2,11 +2,11 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from claims_assistant.claims.application.use_cases import (
+from modules.claims.application.use_cases import (
     CreateClaim,
     CreateClaimCommand,
 )
-from claims_assistant.claims.domain.entities import Claim
+from modules.claims.domain.entities import Claim
 
 
 class InMemoryClaimRepository:

@@ -33,18 +33,18 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/claims_assistant"]
+packages = ["modules"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
-pythonpath = ["src", "."]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 88
 target-version = "py312"
-src = ["src", "apps", "tests"]
+src = ["."]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
@@ -52,4 +52,3 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-mypy_path = "src"

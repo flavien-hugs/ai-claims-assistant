@@ -4,7 +4,7 @@ API FastAPI, worker Celery, domaine métier et migrations Alembic.
 
 ## Structure
 
-- `src/claims_assistant/` : modules métier et couches DDD.
+- `modules/` : modules métier (bounded contexts) et couches DDD.
 - `apps/api/` : composition et démarrage de l’API FastAPI.
 - `apps/worker/` : application et tâches Celery.
 - `migrations/` : migrations Alembic.
@@ -20,7 +20,7 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 pytest
 ruff check .
-mypy src apps
+mypy modules apps
 ```
 
 ## Lancement hors Docker

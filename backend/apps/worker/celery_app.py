@@ -1,6 +1,6 @@
 from celery import Celery
 
-from claims_assistant.config import get_settings
+from modules.config import get_settings
 
 settings = get_settings()
 

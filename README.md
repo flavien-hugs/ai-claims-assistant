@@ -89,7 +89,7 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 pytest
 ruff check .
-mypy src apps
+mypy modules apps
 ```
 
 Frontend, avec Node.js 24 :
@@ -105,7 +105,7 @@ npm run build
 ## Structure du dépôt
 
 - `backend/` : API FastAPI, worker Celery, domaine et migrations (voir `backend/README.md`).
-  - `backend/src/claims_assistant/` : modules métier et couches DDD.
+  - `backend/modules/` : modules métier (bounded contexts) et couches DDD.
   - `backend/apps/api/` : composition et démarrage de l’API FastAPI.
   - `backend/apps/worker/` : application et tâches Celery.
   - `backend/migrations/` : migrations Alembic.

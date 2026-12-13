@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
 from apps.api.health import check_postgres, check_redis
-from claims_assistant.config import get_settings
+from modules.config import get_settings
 
 settings = get_settings()
 

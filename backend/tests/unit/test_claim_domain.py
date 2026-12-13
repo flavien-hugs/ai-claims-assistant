@@ -3,8 +3,8 @@ from uuid import uuid4
 
 import pytest
 
-from claims_assistant.claims.domain.entities import Claim, ClaimStatus, ClaimType
-from claims_assistant.claims.domain.value_objects import ClaimReference
+from modules.claims.domain.entities import Claim, ClaimStatus, ClaimType
+from modules.claims.domain.value_objects import ClaimReference
 
 
 def test_claim_starts_as_draft() -> None:
