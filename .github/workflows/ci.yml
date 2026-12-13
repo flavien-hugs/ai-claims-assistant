@@ -10,6 +10,19 @@ permissions:
   contents: read
 
 jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Vérifier les noms des fichiers Markdown de docs/
+        run: |
+          invalid=$(find docs -type f -iname '*.md' | grep -E '/[^/]*[[:upper:]][^/]*$' || true)
+          if [ -n "$invalid" ]; then
+            echo "::error::Les fichiers Markdown de docs/ doivent être nommés en minuscules :"
+            echo "$invalid"
+            exit 1
+          fi
+
   frontend:
     runs-on: ubuntu-latest
     defaults:

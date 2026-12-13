@@ -14,12 +14,12 @@ Le frontend présente et orchestre les cas d’usage backend ; il ne réimpléme
 
 ## Issues enfants
 
-- [ ] [#037 — Initialiser le frontend SvelteKit responsive et son contrat API](../issues/ISSUE-037-initialiser-frontend-sveltekit-responsive.md) · GitHub [#51](https://github.com/flavien-hugs/ai-claims-assistant/issues/51)
-- [ ] [#038 — Créer l’espace assuré et le parcours de déclaration](../issues/ISSUE-038-espace-assure-et-declaration.md) · GitHub [#52](https://github.com/flavien-hugs/ai-claims-assistant/issues/52)
-- [ ] [#039 — Gérer les justificatifs et les demandes de complément côté assuré](../issues/ISSUE-039-documents-et-complements-assure.md) · GitHub [#53](https://github.com/flavien-hugs/ai-claims-assistant/issues/53)
-- [ ] [#040 — Créer l’espace gestionnaire de revue et de décision](../issues/ISSUE-040-espace-gestionnaire-revue-decision.md) · GitHub [#54](https://github.com/flavien-hugs/ai-claims-assistant/issues/54)
-- [ ] [#041 — Fournir l’administration minimale dans le frontend](../issues/ISSUE-041-administration-minimale-frontend.md) · GitHub [#55](https://github.com/flavien-hugs/ai-claims-assistant/issues/55)
-- [ ] [#042 — Valider la responsivité, l’accessibilité et les parcours web de bout en bout](../issues/ISSUE-042-responsivite-accessibilite-e2e.md) · GitHub [#56](https://github.com/flavien-hugs/ai-claims-assistant/issues/56)
+- [ ] [#037 — Initialiser le frontend SvelteKit responsive et son contrat API](../issues/issue-037-initialiser-frontend-sveltekit-responsive.md) · GitHub [#51](https://github.com/flavien-hugs/ai-claims-assistant/issues/51)
+- [ ] [#038 — Créer l’espace assuré et le parcours de déclaration](../issues/issue-038-espace-assure-et-declaration.md) · GitHub [#52](https://github.com/flavien-hugs/ai-claims-assistant/issues/52)
+- [ ] [#039 — Gérer les justificatifs et les demandes de complément côté assuré](../issues/issue-039-documents-et-complements-assure.md) · GitHub [#53](https://github.com/flavien-hugs/ai-claims-assistant/issues/53)
+- [ ] [#040 — Créer l’espace gestionnaire de revue et de décision](../issues/issue-040-espace-gestionnaire-revue-decision.md) · GitHub [#54](https://github.com/flavien-hugs/ai-claims-assistant/issues/54)
+- [ ] [#041 — Fournir l’administration minimale dans le frontend](../issues/issue-041-administration-minimale-frontend.md) · GitHub [#55](https://github.com/flavien-hugs/ai-claims-assistant/issues/55)
+- [ ] [#042 — Valider la responsivité, l’accessibilité et les parcours web de bout en bout](../issues/issue-042-responsivite-accessibilite-e2e.md) · GitHub [#56](https://github.com/flavien-hugs/ai-claims-assistant/issues/56)
 
 ## Critères d’acceptation de l’Epic
 
