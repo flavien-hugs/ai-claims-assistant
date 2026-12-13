@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Prototype interactif de déclaration et de revue de sinistres. Données synthétiques, sans connexion API.">
+    <title>AI Claims Assistant — Prototype</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="prototype.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <div class="prototype-banner" role="status">
+      <span class="prototype-banner__mark" aria-hidden="true">P</span>
+      <span><strong>Prototype interactif</strong><span class="prototype-banner__detail">Données fictives · aucun dossier n’est transmis</span></span>
+      <button class="banner-close" type="button" aria-label="Masquer l’avertissement" data-action="dismiss-banner">×</button>
+    </div>
+    <div class="shell">
+      <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+        <a class="brand" href="#home" data-nav="home" aria-label="AI Claims Assistant, accueil">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-copy"><strong>AI Claims</strong><small>ASSISTANT</small></span>
+        </a>
+        <div class="role-caption">ESPACE DE TRAVAIL</div>
+        <div class="role-switch" role="group" aria-label="Choisir un espace">
+          <button type="button" class="role-button is-active" data-role="insured" aria-pressed="true">Assuré</button>
+          <button type="button" class="role-button" data-role="manager" aria-pressed="false">Gestionnaire</button>
+        </div>
+        <nav class="nav-list" id="nav-list" aria-label="Sections"></nav>
+        <div class="sidebar-bottom">
+          <div class="help-box">
+            <div class="help-icon" aria-hidden="true">?</div>
+            <div><strong>Besoin d’aide ?</strong><span>On vous accompagne.</span></div>
+            <button type="button" aria-label="Ouvrir l’aide" data-action="help">↗</button>
+          </div>
+          <div class="sidebar-user">
+            <div class="avatar avatar--small" aria-hidden="true" id="user-avatar">AK</div>
+            <div class="user-meta"><strong id="user-name">Aïssata Kouadio</strong><span id="user-role">Assurée</span></div>
+            <button type="button" class="icon-button" aria-label="Options du compte" data-action="account">···</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <button type="button" class="mobile-menu icon-button" aria-label="Ouvrir la navigation" aria-expanded="false" aria-controls="sidebar" data-action="toggle-menu">☰</button>
+          <div class="breadcrumbs" id="breadcrumbs" aria-label="Fil d’Ariane"></div>
+          <div class="topbar-actions">
+            <span class="today-label">Jeudi 30 octobre 2026</span>
+            <button type="button" class="icon-button notification-button" aria-label="Notifications, 2 non lues" data-action="notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i></i>
+            </button>
+            <div class="avatar avatar--top" id="top-avatar" aria-hidden="true">AK</div>
+          </div>
+        </header>
+        <main id="main-content" tabindex="-1">
+          <div id="view-root"></div>
+        </main>
+        <nav id="mobile-tabbar" class="mobile-tabbar" aria-label="Navigation assuré" hidden>
+          <button type="button" data-nav="home"><span aria-hidden="true">⌂</span><small>Accueil</small></button>
+          <button type="button" data-nav="claims"><span aria-hidden="true">▤</span><small>Mes dossiers</small></button>
+          <button type="button" class="mobile-tabbar__primary" data-nav="new"><span aria-hidden="true">＋</span><small>Déclarer</small></button>
+        </nav>
+      </div>
+    </div>
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

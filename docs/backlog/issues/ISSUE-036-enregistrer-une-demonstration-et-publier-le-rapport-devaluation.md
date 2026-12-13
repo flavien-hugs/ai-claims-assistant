@@ -25,6 +25,7 @@
 - [ ] limites explicites
 - [ ] version du code identifiée.
 - [ ] Parcours de démonstration exécuté dans le frontend SvelteKit responsive.
+- [ ] Montrer la déclaration mobile, l’envoi d’un vocal, sa transcription marquée comme suggestion et sa vérification par le gestionnaire.
 
     ## Notes d’implémentation
 

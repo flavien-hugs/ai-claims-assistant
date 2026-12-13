@@ -30,7 +30,7 @@ Ce parcours décrit la cible fonctionnelle. Il ne signifie pas que ces fonctionn
 
 ## Périmètre
 
-Le MVP vise la déclaration et le suivi d’un dossier, la gestion des documents, l’extraction et la synthèse assistées par IA, la revue humaine, les demandes de complément et l’historique des actions. Il comprend une application web responsive en **SvelteKit** qui consomme l’API FastAPI. Cette interface web doit être utilisable sur téléphone et ordinateur. Un client mobile natif **Flutter** est prévu dans une phase ultérieure ; il ne fait pas partie du MVP.
+Le MVP vise la déclaration et le suivi d’un dossier, la gestion des documents, l’extraction et la synthèse assistées par IA, la revue humaine, les demandes de complément et l’historique des actions. Il comprend une application web responsive en **SvelteKit** qui consomme l’API FastAPI, avec une expérience **mobile-first pour l’assuré** et une revue **desktop-first pour le gestionnaire**. Depuis son téléphone, l’assuré pourra joindre des photos prises avec l’appareil ou choisies dans sa galerie, puis enregistrer une note vocale. Le vocal original sera conservé comme pièce et sa transcription automatique apparaîtra comme une suggestion IA à vérifier par le gestionnaire. L’écriture restera disponible en alternative, et caméra/microphone ne seront sollicités qu’après un geste explicite, avec un parcours de repli si le navigateur ou la permission ne le permet pas. Un client mobile natif **Flutter** reste prévu dans une phase ultérieure ; il ne fait pas partie du MVP.
 
 Le calcul d’indemnisation, l’acceptation ou le rejet automatique, les paiements, la détection décisionnelle de fraude, l’intégration à un véritable système d’assurance et l’application mobile native publiée sont hors du périmètre initial. Les exemples et jeux de démonstration doivent utiliser des données synthétiques.
 
@@ -48,7 +48,7 @@ Les dépendances vont vers le cœur métier : le domaine ne dépend ni de FastAP
 | Besoin | Technologie retenue |
 |---|---|
 | API et validation | Python 3.12, FastAPI, Pydantic v2 |
-| Frontend web responsive | SvelteKit, consommant l’API FastAPI |
+| Frontend web responsive | SvelteKit, mobile-first assuré et desktop-first gestionnaire, consommant l’API FastAPI |
 | Persistance et migrations | PostgreSQL, SQLAlchemy async, Alembic |
 | Tâches asynchrones | Redis, Celery |
 | Documents et sécurité | Stockage S3 compatible (MinIO en cible), ClamAV |
@@ -72,8 +72,11 @@ docker compose up --build
 - Documentation OpenAPI : <http://localhost:8000/docs>
 - Liveness : <http://localhost:8000/health/live>
 - Readiness (PostgreSQL et Redis) : <http://localhost:8000/health/ready>
+- Frontend SvelteKit : <http://localhost:3000>
 
 Les identifiants et secrets de `.env.example` sont réservés au développement local. Ne pas les réutiliser en staging ou en production.
+
+Le frontend peut aussi être lancé indépendamment de Docker depuis `apps/web` : copier `.env.example` vers `.env`, exécuter `npm ci`, puis `npm run dev`. L’URL de l’API (`API_BASE_URL`) reste une configuration serveur et n’est pas incluse dans le bundle navigateur.
 
 ## Tests et contrôles
 
@@ -92,6 +95,7 @@ mypy src
 
 - `src/claims_assistant/` : modules métier et couches DDD.
 - `apps/api/` : composition et démarrage de l’API FastAPI.
+- `apps/web/` : application SvelteKit avec passerelle serveur same-origin et interfaces assuré/gestionnaire.
 - `apps/worker/` : application et tâches Celery.
 - `migrations/` : migrations Alembic.
 - `tests/` : tests unitaires et d’intégration existants.

@@ -10,7 +10,7 @@
 
 Livrer l’interface web responsive prévue pour le MVP, en SvelteKit et connectée à l’API FastAPI. Elle couvre les parcours de l’assuré et du gestionnaire ainsi que l’administration minimale prévue au cahier des charges.
 
-Le frontend présente et orchestre les cas d’usage backend ; il ne réimplémente pas les règles métier et ne remplace pas les contrôles d’autorisation côté serveur. Le client natif Flutter est prévu dans une phase ultérieure. L’interface web responsive du MVP doit néanmoins être utilisable sur téléphone.
+Le frontend présente et orchestre les cas d’usage backend ; il ne réimplémente pas les règles métier et ne remplace pas les contrôles d’autorisation côté serveur. Le parcours assuré est conçu mobile-first pour permettre la déclaration sur le téléphone le plus directement accessible à la personne ; caméra et microphone servent à joindre photos et notes vocales après un geste explicite. La revue gestionnaire privilégie le desktop. Le client natif Flutter reste prévu dans une phase ultérieure.
 
 ## Issues enfants
 
@@ -23,7 +23,8 @@ Le frontend présente et orchestre les cas d’usage backend ; il ne réimpléme
 
 ## Critères d’acceptation de l’Epic
 
-- Les parcours MVP assurés et gestionnaires sont accessibles dans l’application SvelteKit responsive.
+- Le parcours assuré mobile-first et le parcours gestionnaire desktop-first sont accessibles dans l’application SvelteKit responsive.
+- Un assuré peut joindre un vocal et retrouver sa transcription comme suggestion traçable ; le gestionnaire peut écouter la pièce audio originale et vérifier/corriger la transcription.
 - L’administration minimale documentée est disponible pour les rôles autorisés.
 - Le frontend consomme les contrats HTTP documentés et couvre les états de chargement, erreur, vide et indisponibilité de l’IA.
 - Les règles de rôle de l’interface ne remplacent jamais les autorisations vérifiées par l’API.
