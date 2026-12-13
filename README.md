@@ -76,29 +76,42 @@ docker compose up --build
 
 Les identifiants et secrets de `.env.example` sont réservés au développement local. Ne pas les réutiliser en staging ou en production.
 
-Le frontend peut aussi être lancé indépendamment de Docker depuis `apps/web` : copier `.env.example` vers `.env`, exécuter `npm ci`, puis `npm run dev`. L’URL de l’API (`API_BASE_URL`) reste une configuration serveur et n’est pas incluse dans le bundle navigateur.
+Le frontend peut aussi être lancé indépendamment de Docker depuis `frontend/` : copier `.env.example` vers `.env`, exécuter `npm ci`, puis `npm run dev`. L’URL de l’API (`API_BASE_URL`) reste une configuration serveur et n’est pas incluse dans le bundle navigateur.
 
 ## Tests et contrôles
 
-Avec Python 3.12 :
+Backend, avec Python 3.12 :
 
 ```bash
+cd backend
 python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 pytest
 ruff check .
-mypy src
+mypy src apps
+```
+
+Frontend, avec Node.js 24 :
+
+```bash
+cd frontend
+npm ci
+npm run check
+npm test
+npm run build
 ```
 
 ## Structure du dépôt
 
-- `src/claims_assistant/` : modules métier et couches DDD.
-- `apps/api/` : composition et démarrage de l’API FastAPI.
-- `apps/web/` : application SvelteKit avec passerelle serveur same-origin et interfaces assuré/gestionnaire.
-- `apps/worker/` : application et tâches Celery.
-- `migrations/` : migrations Alembic.
-- `tests/` : tests unitaires et d’intégration existants.
+- `backend/` : API FastAPI, worker Celery, domaine et migrations (voir `backend/README.md`).
+  - `backend/src/claims_assistant/` : modules métier et couches DDD.
+  - `backend/apps/api/` : composition et démarrage de l’API FastAPI.
+  - `backend/apps/worker/` : application et tâches Celery.
+  - `backend/migrations/` : migrations Alembic.
+  - `backend/tests/` : tests unitaires et d’intégration existants.
+- `frontend/` : application SvelteKit avec passerelle serveur same-origin et interfaces assuré/gestionnaire (voir `frontend/README.md`).
+- `docker-compose.yml` : orchestration locale du frontend, du backend et des services d’infrastructure.
 - `docs/backlog/` : Epics, Issues, sous-tâches et critères d’acceptation.
 - `docs/architecture/` : décisions et notes d’architecture.
 - `docs/audit/` : rapport d’audit initial.
