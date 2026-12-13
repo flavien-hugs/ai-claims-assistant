@@ -112,6 +112,7 @@ npm run build
   - `backend/tests/` : tests unitaires et d’intégration existants.
 - `frontend/` : application SvelteKit avec passerelle serveur same-origin et interfaces assuré/gestionnaire (voir `frontend/README.md`).
 - `docker-compose.yml` : orchestration locale du frontend, du backend et des services d’infrastructure.
+- `docs/product.md` : contexte produit (utilisateurs, objectif, personnalité, accessibilité).
 - `docs/design.md` : principes de design de l’interface.
 - `docs/backlog_github.md` : point d’entrée du backlog GitHub.
 - `docs/backlog/` : Epics, Issues, sous-tâches et critères d’acceptation.
@@ -134,4 +135,4 @@ Conventions :
 
 - Seul le propriétaire du dépôt peut fusionner une Pull Request dans `main` ou y effectuer un push forcé.
 - Les fichiers Markdown de `docs/` sont nommés en minuscules ; la CI rejette tout fichier qui ne respecte pas cette règle.
-- Les documents transverses (`design.md`, `backlog_github.md`) sont placés à la racine de `docs/`.
+- Les documents transverses (`product.md`, `design.md`, `backlog_github.md`) sont placés à la racine de `docs/`.
